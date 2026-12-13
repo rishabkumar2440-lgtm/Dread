@@ -1,0 +1,6 @@
+{
+  "name": "Dread Empire",
+  "description": "Esports tournament hub and customer support app for Free Fire players in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

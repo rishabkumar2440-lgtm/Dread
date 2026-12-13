@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public player profile summary without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "ign": { "type": "string" },
+        "ffUid": { "type": "string" },
+        "gameVersion": { "type": "string", "enum": ["Free Fire", "Free Fire MAX"] },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "matchesPlayed": { "type": "integer" },
+        "totalWins": { "type": "integer" },
+        "totalKills": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "ign", "ffUid", "gameVersion", "accountStatus", "matchesPlayed", "totalWins", "totalKills", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "alertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "alertsEnabled", "createdAt", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "In-app notification item for tournament and support updates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["tournament", "room", "wallet", "support", "system"] },
+        "read": { "type": "boolean" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authoritative role record for admins and support agents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "support_agent"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Free Fire / Free Fire MAX tournament listing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["solo", "duo", "squad", "clash_squad"] },
+        "gameTitle": { "type": "string", "enum": ["Free Fire", "Free Fire MAX"] },
+        "mapName": { "type": "string" },
+        "entryFeeInr": { "type": "integer" },
+        "prizePoolInr": { "type": "integer" },
+        "perKillInr": { "type": "integer" },
+        "matchTimeMillis": { "type": "integer" },
+        "roomRevealAtMillis": { "type": "integer" },
+        "maxSlots": { "type": "integer" },
+        "filledSlots": { "type": "integer" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed", "cancelled"] },
+        "rules": { "type": "string" },
+        "winnerSummary": { "type": "string" },
+        "resultProofThumb": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "gameTitle", "mapName", "entryFeeInr", "prizePoolInr", "perKillInr", "matchTimeMillis", "roomRevealAtMillis", "maxSlots", "filledSlots", "status", "rules", "createdBy", "createdAt", "updatedAt"]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Protected custom room ID and password revealed after revealAt to confirmed players.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomPassword": { "type": "string" },
+        "revealAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "roomId", "roomPassword", "revealAt", "updatedBy", "updatedAt"]
+    },
+    "TournamentRegistration": {
+      "title": "TournamentRegistration",
+      "description": "Player or squad registration record for a tournament.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "tournamentTitle": { "type": "string" },
+        "mode": { "type": "string" },
+        "ign": { "type": "string" },
+        "ffUid": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "entryFeeInr": { "type": "integer" },
+        "paymentState": { "type": "string", "enum": ["free", "gateway_required", "verified"] },
+        "regStatus": { "type": "string", "enum": ["confirmed", "cancelled", "disqualified"] },
+        "matchTimeMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tournamentId", "tournamentTitle", "mode", "ign", "ffUid", "entryFeeInr", "paymentState", "regStatus", "matchTimeMillis", "createdAt", "updatedAt"]
+    },
+    "TournamentResult": {
+      "title": "TournamentResult",
+      "description": "Published match leaderboard row for kills, placement points, and prize payout.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerOrTeamName": { "type": "string" },
+        "ffUid": { "type": "string" },
+        "rank": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "placementPoints": { "type": "integer" },
+        "totalPoints": { "type": "integer" },
+        "prizeInr": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "playerOrTeamName", "ffUid", "rank", "kills", "placementPoints", "totalPoints", "prizeInr", "verified", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Player-created squad with bounded roster and invite code.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "captainUid": { "type": "string" },
+        "captainIgn": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberIgns": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tag", "joinCode", "captainUid", "captainIgn", "memberUids", "memberIgns", "createdAt", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Server-validated INR wallet summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "balanceInr": { "type": "integer" },
+        "totalWinningsInr": { "type": "integer" },
+        "totalDepositedInr": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balanceInr", "totalWinningsInr", "totalDepositedInr", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable INR ledger entry managed by admins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "txType": { "type": "string", "enum": ["prize", "deposit", "entry", "adjustment"] },
+        "amountInr": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["credit", "debit"] },
+        "title": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "pending_gateway", "cancelled"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "txType", "amountInr", "direction", "title", "status", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Tournament and prize pool announcement banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["tournament", "prize", "maintenance", "rules"] },
+        "pinned": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "pinned", "createdBy", "createdAt"]
+    },
+    "AntiCheatReport": {
+      "title": "AntiCheatReport",
+      "description": "Player complaint or anti-cheating report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterIgn": { "type": "string" },
+        "accusedFfUid": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "reason": { "type": "string" },
+        "description": { "type": "string" },
+        "evidenceThumb": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "investigating", "resolved", "dismissed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reporterIgn", "accusedFfUid", "reason", "description", "status", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Private player support ticket.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string" },
+        "userId": { "type": "string" },
+        "playerIgn": { "type": "string" },
+        "category": { "type": "string", "enum": ["tournament_registration", "payment_refund", "missing_prize", "leaderboard_results", "room_access", "account_login", "cheating_complaint", "technical"] },
+        "priority": { "type": "string", "enum": ["urgent", "normal"] },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved", "rejected"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "screenshotThumb": { "type": "string" },
+        "assignedAgentUid": { "type": "string" },
+        "assignedAgentName": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "unreadForPlayer": { "type": "integer" },
+        "unreadForStaff": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "userId", "playerIgn", "category", "priority", "status", "subject", "description", "lastMessagePreview", "unreadForPlayer", "unreadForStaff", "createdAt", "updatedAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a support ticket conversation.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string" },
+        "ticketOwnerUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["player", "support"] },
+        "body": { "type": "string" },
+        "attachmentThumb": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "ticketOwnerUid", "senderUid", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Searchable help center FAQ entry.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "category": { "type": "string", "enum": ["registration", "fees", "rules", "refunds", "results", "room_access", "prizes"] },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "category", "sortOrder", "updatedAt"]
+    },
+    "SupportConfig": {
+      "title": "SupportConfig",
+      "description": "Admin-configurable support channels, SLA, and legal policies.",
+      "type": "object",
+      "properties": {
+        "whatsappUrl": { "type": "string" },
+        "telegramUrl": { "type": "string" },
+        "supportEmail": { "type": "string" },
+        "availabilityHours": { "type": "string" },
+        "expectedResponseTime": { "type": "string" },
+        "privacyPolicyText": { "type": "string" },
+        "termsOfServiceText": { "type": "string" },
+        "fairPlayPolicyText": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whatsappUrl", "telegramUrl", "supportEmail", "availabilityHours", "expectedResponseTime", "privacyPolicyText", "termsOfServiceText", "fairPlayPolicyText", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public player profile summary."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII (info document)."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User-scoped notifications."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized admins and support agents."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Tournament catalog."
+    },
+    "/tournaments/{tournamentId}/room/{roomDocId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Timed room ID and password credentials."
+    },
+    "/registrations/{regId}": {
+      "schema": { "$ref": "#/entities/TournamentRegistration" },
+      "description": "Tournament registrations keyed by tournamentId_userId."
+    },
+    "/tournaments/{tournamentId}/results/{entryId}": {
+      "schema": { "$ref": "#/entities/TournamentResult" },
+      "description": "Published tournament leaderboard results."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Player squads and invite codes."
+    },
+    "/wallets/{userId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "Player INR wallet balance summary."
+    },
+    "/wallets/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Admin-managed wallet transaction ledger."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global tournament and prize announcements."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/AntiCheatReport" },
+      "description": "Anti-cheating reports and player disputes."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/tickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Support ticket conversation messages."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Searchable help center FAQs."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/SupportConfig" },
+      "description": "Admin-configurable support channels and legal policies."
+    }
+  }
+}
